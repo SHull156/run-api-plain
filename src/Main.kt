@@ -12,10 +12,22 @@ class RunRepository {
     }
 }
 
+class RunService (private val runRepository: RunRepository){
+    fun getLongRuns(): List<Run>{
+        return runRepository.findAll().filter{it.km >= 10}
+    }
+    fun totalKm(): Int{
+        return runRepository.findAll().sumOf{it.km}
+    }
+}
+
 fun main() {
     val runRepository = RunRepository()
     runRepository.saveRun(Run(1, "Monday", 5))
     runRepository.saveRun(Run(2, "Thursday", 10))
 
-    println(runRepository.findAll())
+
+    val runService = RunService(runRepository)
+    println(runService.getLongRuns())
+    println(runService.totalKm())
 }
