@@ -21,6 +21,16 @@ class RunService (private val runRepository: RunRepository){
     }
 }
 
+class RunController (private val runService: RunService){
+    fun handleRequest(path: String): String{
+        return when(path){
+            "/runs/long" -> "${runService.getLongRuns()}"
+            "/runs/total" -> "Total: ${runService.totalKm()} km"
+            else -> "404 Not Found"
+        }
+    }
+}
+
 fun main() {
     val runRepository = RunRepository()
     runRepository.saveRun(Run(1, "Monday", 5))
@@ -30,4 +40,10 @@ fun main() {
     val runService = RunService(runRepository)
     println(runService.getLongRuns())
     println(runService.totalKm())
+
+    val runController = RunController(runService)
+    println(runController.handleRequest("/runs/long"))
+    println(runController.handleRequest("/runs/total"))
+    println(runController.handleRequest("/banana"))
+
 }
